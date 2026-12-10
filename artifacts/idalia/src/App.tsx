@@ -10,6 +10,7 @@ import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { CalculatorGate } from "@/components/CalculatorGate";
 import { CalculatorShell } from "@/components/CalculatorShell";
+import { PageMeta } from "@/components/PageMeta";
 import { AdminRoute } from "@/components/AdminRoute";
 import GlobalFooter from "@/components/GlobalFooter";
 import GlobalHeader from "@/components/GlobalHeader";
@@ -79,8 +80,8 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/auth" element={<Navigate to="/sign-in" replace />} />
-              <Route path="/sign-in/*" element={<Auth />} />
-              <Route path="/sign-up/*" element={<Auth />} />
+              <Route path="/sign-in/*" element={<><PageMeta title="Entrar" description="Acesso à conta do IDALIA Calc." path="/sign-in" noindex /><Auth /></>} />
+              <Route path="/sign-up/*" element={<><PageMeta title="Criar conta" description="Cadastro no IDALIA Calc." path="/sign-up" noindex /><Auth /></>} />
               <Route path="/reset-password" element={<ResetPassword />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/termos" element={<TermsOfUse />} />

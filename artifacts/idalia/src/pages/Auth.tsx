@@ -3,7 +3,6 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 // @ts-ignore
 import { SignIn, SignUp, useUser } from "@clerk/clerk-react";
-import { PageMeta } from "@/components/PageMeta";
 import logo from "@/assets/logo-sm.webp";
 
 const Auth = () => {
@@ -20,12 +19,6 @@ const Auth = () => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "") || "";
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4 relative overflow-hidden">
-      <PageMeta
-        title={isSignUp ? "Criar conta" : "Entrar"}
-        description="Acesso à conta do IDALIA Calc."
-        path={isSignUp ? "/sign-up" : "/sign-in"}
-        noindex
-      />
       <div
         className="hero-gradient-orb w-[600px] h-[600px] -top-[200px] -left-[200px] fixed"
         style={{ background: "radial-gradient(circle, hsla(218,72%,32%,0.13) 0%, transparent 65%)" }}
@@ -42,7 +35,7 @@ const Auth = () => {
         className="w-full max-w-sm space-y-6"
       >
         <div className="text-center space-y-3">
-          <img src={logo} alt="IDALIA Calc" className="w-16 h-16 mx-auto rounded-full object-cover shadow-logo" />
+          <img src={logo} alt="IDALIA" className="w-16 h-16 mx-auto rounded-full object-cover shadow-logo" />
           <h1 className="font-display text-2xl font-semibold text-foreground">
             {isSignUp ? "Criar conta" : "Entrar"}
           </h1>
