@@ -20,12 +20,13 @@ import { Info, AlertCircle, ShieldAlert, ChevronDown, ChevronUp } from "lucide-r
 import { type TrisomyInput, type TrisomyResult } from "@/lib/risk-calculators";
 import { apiFetch, ApiError } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
+import { PageMeta } from "@/components/PageMeta";
 import ScientificFooter from "@/components/ScientificFooter";
 import { CalculatorHeader } from "@/components/CalculatorHeader";
 import { CitationChip } from "@/components/CitationChip";
 
 const TrisomyRiskCalculator = () => {
-  const { blocked, needsLogin, consuming, loading, subscription, refetch } = useTokenGate("trisomy_risk");
+  const { blocked, needsLogin, tierInsufficient, consuming, loading, subscription, refetch } = useTokenGate("trisomy_risk");
   const { saveExam, canSave } = useExamSave();
   const [selectedPatientId, setSelectedPatientId] = useState<string | undefined>();
 
@@ -145,13 +146,14 @@ const TrisomyRiskCalculator = () => {
 
   return (
     <div className="space-y-6">
+      <PageMeta title="Risco de Trissomias" description="Rastreamento combinado do primeiro trimestre." path="/trisomy-risk" noindex />
       <CalculatorHeader
         icon={ShieldAlert}
         title="Risco de Trissomias"
         subtitle="Rastreamento combinado de 1º trimestre — T21, T18 e T13"
       />
 
-      <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
+      <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tierInsufficient={tierInsufficient} tokensRemaining={subscription?.tokens_remaining} />
       <PatientSelector value={selectedPatientId} onChange={setSelectedPatientId} />
 
       {/* ── Input Form ── */}
@@ -438,7 +440,7 @@ const TrisomyRiskCalculator = () => {
             journal: "Prenat Diagn",
             year: 2011,
             doi: "10.1002/pd.2637",
-            pubmedId: "21210481",
+            pubmedId: "21210475",
           },
           {
             authors: "Kagan KO, Wright D, Baker A, Sahota D, Nicolaides KH",
@@ -446,23 +448,23 @@ const TrisomyRiskCalculator = () => {
             journal: "Ultrasound Obstet Gynecol",
             year: 2008,
             doi: "10.1002/uog.5331",
-            pubmedId: "18634131",
+            pubmedId: "18461550",
           },
           {
             authors: "Cicero S, Avgidou K, Rembouskos G, Kagan KO, Nicolaides KH",
             title: "Nasal bone in first-trimester screening for trisomy 21",
             journal: "Am J Obstet Gynecol",
             year: 2006,
-            doi: "10.1016/j.ajog.2005.08.005",
-            pubmedId: "16389035",
+            doi: "10.1016/j.ajog.2005.12.057",
+            pubmedId: "16813749",
           },
           {
             authors: "Maiz N, Valencia C, Kagan KO, Wright D, Nicolaides KH",
             title: "Ductus venosus Doppler in screening for trisomies 21, 18 and 13 and Turner syndrome at 11–13 weeks",
             journal: "Ultrasound Obstet Gynecol",
             year: 2009,
-            doi: "10.1002/uog.6264",
-            pubmedId: "19253340",
+            doi: "10.1002/uog.6330",
+            pubmedId: "19338027",
           },
         ]}
         units={[

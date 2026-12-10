@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { apiFetch, ApiError } from "@/lib/api";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -13,18 +14,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useCheckoutStatus } from "@/hooks/useCheckoutStatus";
-import JsonLd from "@/components/JsonLd";
 
-const PRICING_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://idcalc.com/pricing",
-  "url": "https://idcalc.com/pricing",
-  "name": "Planos — IDALIA Calc",
-  "description": "Escolha entre os planos gratuito, pessoal e clínico da IDALIA Calc para acesso às calculadoras de saúde reprodutiva e medicina fetal.",
-  "isPartOf": { "@id": "https://idcalc.com/#website" },
-  "inLanguage": "pt-BR"
-};
+const PAGE = getPage("/pricing");
 
 interface Plan {
   id: string;
@@ -57,7 +48,7 @@ const modeConfig = [
     accent: "text-emerald-500",
     badge: null as string | null,
     features: [
-      "Calculadora de Fertilidade",
+      "Calculadora de Período Fértil",
       "Calculadora de Idade Gestacional",
       "Resultado na tela (sem armazenamento)",
       "Sem necessidade de cadastro",
@@ -141,12 +132,7 @@ const Pricing = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <PageMeta
-        title="Planos e Preços"
-        description="Conheça os planos do IDALIA Calc: acesso gratuito e premium a calculadoras obstétricas baseadas em evidências para profissionais de saúde."
-        path="/pricing"
-      />
-      <JsonLd data={PRICING_SCHEMA as Record<string, unknown>} />
+      <PublicPageMeta page={PAGE} />
       <header className="border-b border-border/60 bg-card/20">
         <div className="container max-w-5xl mx-auto px-4 h-12 flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate(-1)}>
@@ -159,10 +145,10 @@ const Pricing = () => {
       <main className="container max-w-5xl mx-auto px-4 py-8 space-y-10">
         <div className="text-center space-y-2">
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-foreground">
-            Escolha como usar a Idalia
+            {PAGE.h1}
           </h1>
           <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-            Comece grátis com as calculadoras básicas. Evolua para o modo Pessoal ou Clínico conforme sua necessidade.
+            {PAGE.lead}
           </p>
         </div>
 

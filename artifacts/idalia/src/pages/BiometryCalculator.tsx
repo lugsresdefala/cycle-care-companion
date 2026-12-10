@@ -4,7 +4,8 @@ import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
 import { Button } from "@/components/ui/button";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -176,11 +177,7 @@ const BiometryCalculator = () => {
 
   return (
     <div className="space-y-6">
-      <PageMeta
-        title="Calculadora de Biometria Fetal"
-        description="Avalie DBP, CA, CC e CF para estimar a idade gestacional e o peso fetal. Biometria fetal baseada nas referências INTERGROWTH-21st — IDALIA Calc."
-        path="/biometry"
-      />
+      <PublicPageMeta page={getPage("/biometry")} />
       <CalculatorHeader
         icon={Activity}
         title="Biometria Fetal"
@@ -411,7 +408,7 @@ const BiometryCalculator = () => {
 
       <ScientificFooter
         references={[
-          { authors: "Robinson HP, Fleming JEE", title: "A critical evaluation of sonar crown-rump length measurements", journal: "Br J Obstet Gynaecol", year: 1975, doi: "10.1111/j.1471-0528.1975.tb00710.x", pubmedId: "1191154" },
+          { authors: "Robinson HP, Fleming JEE", title: "A critical evaluation of sonar crown-rump length measurements", journal: "Br J Obstet Gynaecol", year: 1975, doi: "10.1111/j.1471-0528.1975.tb00710.x", pubmedId: "1182090" },
           { authors: "Hadlock FP, Deter RL, Harrist RB, Park SK", title: "Fetal biparietal diameter: a critical re-evaluation of the relation to menstrual age", journal: "J Ultrasound Med", year: 1982, doi: "10.7863/jum.1982.1.3.97", pubmedId: "6152941" },
           { authors: "Hadlock FP, Deter RL, Harrist RB, Park SK", title: "Estimating fetal age: computer-assisted analysis of multiple fetal growth parameters", journal: "Radiology", year: 1984, doi: "10.1148/radiology.152.2.6739822", pubmedId: "6739822" },
           { authors: "Hadlock FP, Harrist RB, Martinez-Poyer J", title: "In utero analysis of fetal growth: a sonographic weight standard", journal: "Radiology", year: 1991, doi: "10.1148/radiology.181.1.1887021", pubmedId: "1887021" },

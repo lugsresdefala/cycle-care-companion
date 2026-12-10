@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from "react";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicArticle } from "@/components/PublicArticle";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { useTokenGate } from "@/hooks/useTokenGate";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
 import { Button } from "@/components/ui/button";
@@ -17,7 +19,7 @@ import {
   type CycleHistory } from
 "@/lib/calculators";
 import {
-  addDays, format, isSameDay, startOfMonth, endOfMonth,
+  addDays, format, isSameDay, startOfDay, startOfMonth, endOfMonth,
   getDay, isWithinInterval, differenceInDays } from
 "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -26,6 +28,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { DatePicker } from "@/components/DatePicker";
 import { CalculatorHeader } from "@/components/CalculatorHeader";
 import { CitationChip } from "@/components/CitationChip";
+
+const PAGE = getPage("/fertility");
 
 const PHASE_CONFIG: Record<string, {color: string;label: string;description: string;bgColor: string;}> = {
   menstrual: { color: "text-menstrual", bgColor: "bg-menstrual/15 border-menstrual/25", label: "Menstrual", description: "Descamação endometrial" },
@@ -62,6 +66,7 @@ const FertilityCalculator = () => {
   const [cycleHistory] = useState<CycleHistory[]>([]);
   const [expandedSection, setExpandedSection] = useState<string | null>("bodyChanges");
   const [results, setResults] = useState<CalcResults | null>(null);
+  const [formKey, setFormKey] = useState(0);
 
   const handleCalculate = async () => {
     if (!lastPeriodStart || !lastPeriodEnd) return;
@@ -75,7 +80,8 @@ const FertilityCalculator = () => {
 
     const result = calculateFertilePeriod(lastPeriodStart, lastPeriodEnd, avgCycleLength, cycleHistory);
 
-    const today = new Date();
+    // As datas do ciclo estão à meia-noite; sem isso, o último dia de cada fase seria perdido.
+    const today = startOfDay(new Date());
     let currentCyclePhase = "folicular";
     let daysUntilNextPhase = 0;
     let nextPhase = "";
@@ -110,6 +116,7 @@ const FertilityCalculator = () => {
     setLastPeriodEnd(undefined);
     setCycleLength(28);
     setResults(null);
+    setFormKey((k) => k + 1);
   };
 
   const renderCalendar = () => {
@@ -184,16 +191,8 @@ const FertilityCalculator = () => {
 
   return (
     <div className="space-y-5">
-      <PageMeta
-        title="Calculadora do Período Fértil"
-        description="Identifique os dias férteis, a ovulação e a janela de concepção com base no ciclo menstrual. Calculadora de período fértil baseada em evidências — IDALIA Calc."
-        path="/fertility"
-      />
-      <CalculatorHeader
-        icon={Heart}
-        title="Período Fértil e Ovulação"
-        subtitle="Estimativa do ciclo menstrual, janela fértil e ovulação"
-      />
+      <PublicPageMeta page={PAGE} />
+      <CalculatorHeader icon={Heart} title={PAGE.h1} subtitle={PAGE.lead} />
 
       <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
 
@@ -223,9 +222,10 @@ const FertilityCalculator = () => {
               </Tooltip>
             </div>
             <DatePicker
+              key={`start-${formKey}`}
               date={lastPeriodStart}
               onSelect={setLastPeriodStart}
-              placeholder="Selecionar data"
+              label="Início da última menstruação"
               disabled={(date) => date > new Date()} />
             
           </div>
@@ -242,9 +242,10 @@ const FertilityCalculator = () => {
               </Tooltip>
             </div>
             <DatePicker
+              key={`end-${formKey}`}
               date={lastPeriodEnd}
               onSelect={setLastPeriodEnd}
-              placeholder="Selecionar data"
+              label="Fim da última menstruação"
               disabled={(date) => date > new Date() || (lastPeriodStart ? date < lastPeriodStart : false)} />
             
           </div>
@@ -327,7 +328,7 @@ const FertilityCalculator = () => {
                   {results.daysUntilNextPhase > 0 &&
                 <div className="stat-card text-center min-w-[64px]">
                       <p className="num text-2xl font-semibold text-primary">{results.daysUntilNextPhase}</p>
-                      <p className="text-[10px] text-muted-foreground">dias para</p>
+                      <p className="text-[10px] text-muted-foreground">{results.daysUntilNextPhase === 1 ? "dia para" : "dias para"}</p>
                       <p className="text-xs text-primary capitalize font-semibold">{results.nextPhase}</p>
                     </div>
                 }
@@ -532,6 +533,10 @@ const FertilityCalculator = () => {
           </motion.div>
         }
       </AnimatePresence>
+
+      <div className="border-t border-border pt-10">
+        <PublicArticle page={PAGE} />
+      </div>
     </div>);
 
 };

@@ -13,12 +13,13 @@ import { Info, AlertCircle, HeartPulse, ChevronDown, ChevronUp, Pill, Stethoscop
 import { type PreeclampsiaInput, type PreeclampsiaResult } from "@/lib/risk-calculators";
 import { apiFetch, ApiError } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
+import { PageMeta } from "@/components/PageMeta";
 import ScientificFooter from "@/components/ScientificFooter";
 import { CalculatorHeader } from "@/components/CalculatorHeader";
 import { CitationChip } from "@/components/CitationChip";
 
 const PreeclampsiaRiskCalculator = () => {
-  const { blocked, needsLogin, consuming, loading, subscription, refetch } = useTokenGate("preeclampsia_risk");
+  const { blocked, needsLogin, tierInsufficient, consuming, loading, subscription, refetch } = useTokenGate("preeclampsia_risk");
   const { saveExam, canSave } = useExamSave();
   const [selectedPatientId, setSelectedPatientId] = useState<string | undefined>();
 
@@ -150,13 +151,14 @@ const PreeclampsiaRiskCalculator = () => {
 
   return (
     <div className="space-y-6">
+      <PageMeta title="Risco de Pré-Eclâmpsia" description="Rastreamento do primeiro trimestre." path="/preeclampsia-risk" noindex />
       <CalculatorHeader
         icon={HeartPulse}
         title="Risco de Pré-Eclâmpsia"
         subtitle="Rastreamento de 1º trimestre — modelo de riscos competitivos"
       />
 
-      <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
+      <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tierInsufficient={tierInsufficient} tokensRemaining={subscription?.tokens_remaining} />
       <PatientSelector value={selectedPatientId} onChange={setSelectedPatientId} />
 
       {/* ── Input Form ── */}
@@ -431,8 +433,8 @@ const PreeclampsiaRiskCalculator = () => {
             title: "Competing risks model in screening for preeclampsia by maternal characteristics and medical history",
             journal: "Am J Obstet Gynecol",
             year: 2015,
-            doi: "10.1016/j.ajog.2014.10.033",
-            pubmedId: "25446694",
+            doi: "10.1016/j.ajog.2015.02.018",
+            pubmedId: "25724400",
           },
           {
             authors: "Poon LC, Shennan A, Hyett JA, et al.",
@@ -440,7 +442,7 @@ const PreeclampsiaRiskCalculator = () => {
             journal: "Int J Gynecol Obstet",
             year: 2019,
             doi: "10.1002/ijgo.12802",
-            pubmedId: "30810264",
+            pubmedId: "31111484",
           },
         ]}
         units={[

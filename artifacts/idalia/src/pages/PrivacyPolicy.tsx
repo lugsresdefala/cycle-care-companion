@@ -1,32 +1,15 @@
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import JsonLd from "@/components/JsonLd";
-import { PageMeta } from "@/components/PageMeta";
-
-const PRIVACY_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "@id": "https://idcalc.com/privacidade",
-  "url": "https://idcalc.com/privacidade",
-  "name": "Política de Privacidade — IDALIA Calc",
-  "description": "Política de Privacidade da plataforma IDALIA Calc, em conformidade com a LGPD (Lei nº 13.709/2018).",
-  "isPartOf": { "@id": "https://idcalc.com/#website" },
-  "inLanguage": "pt-BR",
-  "dateModified": "2026-03-28"
-};
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 
 const PrivacyPolicy = () => {
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background">
-      <PageMeta
-        title="Política de Privacidade"
-        description="Saiba como o IDALIA Calc coleta, usa e protege seus dados. Nossa política de privacidade garante transparência no tratamento de informações de saúde."
-        path="/privacidade"
-      />
-      <JsonLd data={PRIVACY_SCHEMA as Record<string, unknown>} />
+      <PublicPageMeta page={getPage("/privacidade")} />
       <header className="border-b border-border/60 bg-card/20">
         <div className="container max-w-3xl mx-auto px-4 h-12 flex items-center gap-3">
           <Button variant="ghost" size="icon" onClick={() => navigate("/")}>

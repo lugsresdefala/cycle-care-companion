@@ -3,7 +3,8 @@ import { useTokenGate } from "@/hooks/useTokenGate";
 import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -77,11 +78,7 @@ const CRLCalculator = () => {
 
   return (
     <div className="space-y-6">
-      <PageMeta
-        title="Calculadora de CCN — Comprimento Cabeça-Nádega"
-        description="Calcule a idade gestacional pelo Comprimento Cabeça-Nádega (CCN/CRL) no primeiro trimestre. Referência de Robinson & Fleming — IDALIA Calc."
-        path="/crl"
-      />
+      <PublicPageMeta page={getPage("/biometry")} />
       <CalculatorHeader
         icon={Ruler}
         title="CCN — Comprimento Cabeça-Nádega"
@@ -192,7 +189,7 @@ const CRLCalculator = () => {
 
       <ScientificFooter
         references={[
-          { authors: "Robinson HP, Fleming JEE", title: "A critical evaluation of sonar crown-rump length measurements", journal: "Br J Obstet Gynaecol", year: 1975, doi: "10.1111/j.1471-0528.1975.tb00710.x", pubmedId: "1191154" },
+          { authors: "Robinson HP, Fleming JEE", title: "A critical evaluation of sonar crown-rump length measurements", journal: "Br J Obstet Gynaecol", year: 1975, doi: "10.1111/j.1471-0528.1975.tb00710.x", pubmedId: "1182090" },
         ]}
         units={[
           { param: "CCN", unit: "mm", description: "Comprimento crânio-caudal medido no plano sagital médio" },

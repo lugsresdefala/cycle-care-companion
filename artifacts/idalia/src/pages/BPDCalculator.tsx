@@ -3,7 +3,8 @@ import { useTokenGate } from "@/hooks/useTokenGate";
 import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -78,11 +79,7 @@ const BPDCalculator = () => {
 
   return (
     <div className="space-y-6">
-      <PageMeta
-        title="Calculadora de DBP — Diâmetro Biparietal"
-        description="Estime a idade gestacional e a data do parto pelo Diâmetro Biparietal (DBP) fetal. Cálculo baseado em curvas de referência validadas — IDALIA Calc."
-        path="/bpd"
-      />
+      <PublicPageMeta page={getPage("/biometry")} />
       <CalculatorHeader
         icon={Ruler}
         title="DBP — Diâmetro Biparietal"

@@ -65,7 +65,8 @@ export function calculateFertilePeriod(
 
   const ovulationDay = addDays(periodStart, avgCycle - 14);
   const fertileStart = subDays(ovulationDay, 5);
-  const fertileEnd = addDays(ovulationDay, 1);
+  // Janela de seis dias que termina no dia da ovulação (Wilcox et al., 1995).
+  const fertileEnd = ovulationDay;
   const nextPeriodStart = addDays(periodStart, avgCycle);
   const periodLength = differenceInDays(periodEnd, periodStart) + 1;
   const nextPeriodEnd = addDays(nextPeriodStart, periodLength - 1);
@@ -124,6 +125,16 @@ export function getCyclePhaseDetail(phase: string): CyclePhaseDetail {
 
 // ---- Gestational Calculator ----
 
+/**
+ * Trimestre pela idade gestacional em semanas completas:
+ * 1º até 13 semanas e 6 dias, 2º de 14 a 27 semanas e 6 dias, 3º a partir de 28 semanas.
+ */
+export function trimesterFromWeeks(weeks: number): 1 | 2 | 3 {
+  if (weeks < 14) return 1;
+  if (weeks < 28) return 2;
+  return 3;
+}
+
 function gestationalFromTotalDays(totalDays: number, referenceDate: Date): GestationalResult {
   const weeks = Math.floor(totalDays / 7);
   const days = totalDays % 7;
@@ -136,7 +147,7 @@ function gestationalFromTotalDays(totalDays: number, referenceDate: Date): Gesta
   const ftEnd = addWeeks(conceptionApprox, 13);
   const stEnd = addWeeks(conceptionApprox, 27);
 
-  const currentTrimester = weeks < 13 ? 1 : weeks < 27 ? 2 : 3;
+  const currentTrimester = trimesterFromWeeks(weeks);
 
   return {
     weeks,
@@ -158,7 +169,7 @@ export function calculateGestationalAgeFromLMP(lmpDate: Date): GestationalResult
   const dueDate = addDays(lmpDate, 280);
   const firstTrimesterEnd = addWeeks(lmpDate, 13);
   const secondTrimesterEnd = addWeeks(lmpDate, 27);
-  const currentTrimester = weeks < 13 ? 1 : weeks < 27 ? 2 : 3;
+  const currentTrimester = trimesterFromWeeks(weeks);
 
   return {
     weeks, days, dueDate, firstTrimesterEnd, secondTrimesterEnd, currentTrimester,
@@ -182,7 +193,7 @@ export function calculateGestationalAgeFromUltrasound(
   const days = totalDaysNow % 7;
   const firstTrimesterEnd = addWeeks(estimatedLMP, 13);
   const secondTrimesterEnd = addWeeks(estimatedLMP, 27);
-  const currentTrimester = weeks < 13 ? 1 : weeks < 27 ? 2 : 3;
+  const currentTrimester = trimesterFromWeeks(weeks);
 
   return {
     weeks, days, dueDate, firstTrimesterEnd, secondTrimesterEnd, currentTrimester,
@@ -205,7 +216,7 @@ export function calculateGestationalAgeFromTransfer(
   const days = totalDays % 7;
   const firstTrimesterEnd = addWeeks(estimatedLMP, 13);
   const secondTrimesterEnd = addWeeks(estimatedLMP, 27);
-  const currentTrimester = weeks < 13 ? 1 : weeks < 27 ? 2 : 3;
+  const currentTrimester = trimesterFromWeeks(weeks);
 
   return {
     weeks, days, dueDate, firstTrimesterEnd, secondTrimesterEnd, currentTrimester,
@@ -253,7 +264,7 @@ export function getGestationalDevelopmentInfo(weeks: number): DevelopmentInfo {
 // ---- Prenatal Care Recommendations ----
 
 export function getPrenatalCareRecommendations(weeks: number): PrenatalCare {
-  if (weeks < 13) {
+  if (trimesterFromWeeks(weeks) === 1) {
     return {
       nutrition: "Suplementação de ácido fólico (400–800 µg/dia). Contraindicação absoluta de álcool, tabaco e substâncias teratogênicas. Limitar cafeína a 200 mg/dia. Dieta equilibrada com aporte adequado de ferro, cálcio e proteínas.",
       lifestyle: "Atividade física de intensidade leve a moderada (caminhada, natação). Evitar esforço físico extenuante. Manter hidratação adequada.",
@@ -263,7 +274,7 @@ export function getPrenatalCareRecommendations(weeks: number): PrenatalCare {
       special_care: "Evitar uso de fármacos sem prescrição médica. Suplementação de ácido fólico e sulfato ferroso conforme orientação. Agendamento da primeira consulta pré-natal o mais precocemente possível.",
     };
   }
-  if (weeks < 27) {
+  if (trimesterFromWeeks(weeks) === 2) {
     return {
       nutrition: "Incremento calórico de aproximadamente 300 kcal/dia. Manter aporte de ferro, cálcio, vitamina D e ácidos graxos ômega-3 (DHA). Aumento da ingestão de fibras para prevenção de constipação intestinal.",
       lifestyle: "Manutenção de atividade física moderada. Uso de cinto de segurança posicionado abaixo do abdome gravídico. Decúbito lateral (preferencialmente esquerdo) para repouso noturno.",

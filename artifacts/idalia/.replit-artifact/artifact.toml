@@ -23,6 +23,94 @@ publicDir = "artifacts/idalia/dist/public"
 serve = "static"
 
 [[services.production.rewrites]]
+from = "/gestational"
+to = "/gestational.html"
+
+[[services.production.rewrites]]
+from = "/gestational/"
+to = "/gestational.html"
+
+[[services.production.rewrites]]
+from = "/fertility"
+to = "/fertility.html"
+
+[[services.production.rewrites]]
+from = "/fertility/"
+to = "/fertility.html"
+
+[[services.production.rewrites]]
+from = "/biometry"
+to = "/biometry.html"
+
+[[services.production.rewrites]]
+from = "/biometry/"
+to = "/biometry.html"
+
+[[services.production.rewrites]]
+from = "/bpd"
+to = "/bpd.html"
+
+[[services.production.rewrites]]
+from = "/bpd/"
+to = "/bpd.html"
+
+[[services.production.rewrites]]
+from = "/crl"
+to = "/crl.html"
+
+[[services.production.rewrites]]
+from = "/crl/"
+to = "/crl.html"
+
+[[services.production.rewrites]]
+from = "/efw"
+to = "/efw.html"
+
+[[services.production.rewrites]]
+from = "/efw/"
+to = "/efw.html"
+
+[[services.production.rewrites]]
+from = "/growth-curve"
+to = "/growth-curve.html"
+
+[[services.production.rewrites]]
+from = "/growth-curve/"
+to = "/growth-curve.html"
+
+[[services.production.rewrites]]
+from = "/doppler"
+to = "/doppler.html"
+
+[[services.production.rewrites]]
+from = "/doppler/"
+to = "/doppler.html"
+
+[[services.production.rewrites]]
+from = "/pricing"
+to = "/pricing.html"
+
+[[services.production.rewrites]]
+from = "/pricing/"
+to = "/pricing.html"
+
+[[services.production.rewrites]]
+from = "/termos"
+to = "/termos.html"
+
+[[services.production.rewrites]]
+from = "/termos/"
+to = "/termos.html"
+
+[[services.production.rewrites]]
+from = "/privacidade"
+to = "/privacidade.html"
+
+[[services.production.rewrites]]
+from = "/privacidade/"
+to = "/privacidade.html"
+
+[[services.production.rewrites]]
 from = "/*"
 to = "/index.html"
 

@@ -1,9 +1,13 @@
 import { useState } from "react";
+import { differenceInCalendarDays } from "date-fns";
+import { toast } from "@/hooks/use-toast";
 import { useTokenGate } from "@/hooks/useTokenGate";
 import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicArticle } from "@/components/PublicArticle";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -26,7 +30,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import { DatePicker } from "@/components/DatePicker";
 import { CalculatorHeader } from "@/components/CalculatorHeader";
 
+const PAGE = getPage("/gestational");
+
 type CalculationType = "lmp" | "ultrasound" | "transfer";
+
+/** Acima disso, a data digitada é quase sempre um erro de ano ou de mês. */
+const MAX_GA_WEEKS = 44;
+
+/** Tempo até a DPP: em semanas arredondadas, em dias na última semana e depois dela. */
+function formatTimeToDueDate(dueDate: Date): string {
+  const days = differenceInCalendarDays(dueDate, new Date());
+  if (days < 0) return days === -1 ? "1 dia após a DPP" : `${-days} dias após a DPP`;
+  if (days === 0) return "DPP hoje";
+  if (days < 7) return days === 1 ? "1 dia restante" : `${days} dias restantes`;
+  const weeks = Math.ceil(days / 7);
+  return weeks === 1 ? "1 semana restante" : `${weeks} semanas restantes`;
+}
 
 const TRIMESTER_CONFIG = [
   { label: "1º Trimestre", range: "Semanas 1–13", description: "Organogênese" },
@@ -61,6 +80,7 @@ const GestationalCalculator = () => {
   const [embryoDays, setEmbryoDays] = useState("5");
   const [expandedSection, setExpandedSection] = useState<string | null>("development");
   const [results, setResults] = useState<CalcResults | null>(null);
+  const [formKey, setFormKey] = useState(0);
 
   const handleCalculate = async () => {
     let result;
@@ -76,6 +96,14 @@ const GestationalCalculator = () => {
     }
 
     if (!result) return;
+    if (result.weeks > MAX_GA_WEEKS) {
+      toast({
+        title: "Confira a data informada",
+        description: `A idade gestacional passaria de ${MAX_GA_WEEKS} semanas.`,
+        variant: "destructive",
+      });
+      return;
+    }
     const ok = await consumeToken();
     if (!ok) return;
     const progressPercent = Math.min(100, Math.round((result.weeks / 40) * 100));
@@ -116,6 +144,7 @@ const GestationalCalculator = () => {
     setEmbryoDays("5");
     setSelectedPatientId(undefined);
     setResults(null);
+    setFormKey((k) => k + 1);
   };
 
   const toggleSection = (s: string) => setExpandedSection(expandedSection === s ? null : s);
@@ -123,13 +152,9 @@ const GestationalCalculator = () => {
 
   return (
     <div className="min-h-screen pb-20">
-      <PageMeta
-        title="Calculadora de Idade Gestacional"
-        description="Calcule a idade gestacional pela DUM, ultrassom ou FIV. Estime a data provável do parto com precisão baseada em evidências — IDALIA Calc."
-        path="/gestational"
-      />
+      <PublicPageMeta page={PAGE} />
       <div className="container max-w-2xl mx-auto px-4 pt-8 md:pt-12 space-y-6">
-        <CalculatorHeader icon={Calendar} title="Idade Gestacional" subtitle="Idade gestacional, data provável do parto e desenvolvimento fetal" />
+        <CalculatorHeader icon={Calendar} title={PAGE.h1} subtitle={PAGE.lead} />
 
         <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
         <PatientSelector value={selectedPatientId} onChange={setSelectedPatientId} />
@@ -185,9 +210,10 @@ const GestationalCalculator = () => {
                 </Tooltip>
               </div>
               <DatePicker
+                key={`lmp-${formKey}`}
                 date={lmpDate}
                 onSelect={setLmpDate}
-                placeholder="Selecionar data"
+                label="Data da última menstruação"
                 disabled={(date) => date > new Date()}
               />
             </div>
@@ -199,9 +225,10 @@ const GestationalCalculator = () => {
             <div className="space-y-2">
               <Label className="text-sm text-foreground">Data do Ultrassom</Label>
               <DatePicker
+                key={`us-${formKey}`}
                 date={ultrasoundDate}
                 onSelect={setUltrasoundDate}
-                placeholder="Selecionar data"
+                label="Data do ultrassom"
                 disabled={(date) => date > new Date()}
               />
             </div>
@@ -244,9 +271,10 @@ const GestationalCalculator = () => {
             <div className="space-y-2">
               <Label className="text-sm text-foreground">Data da Transferência</Label>
               <DatePicker
+                key={`transfer-${formKey}`}
                 date={transferDate}
                 onSelect={setTransferDate}
-                placeholder="Selecionar data"
+                label="Data da transferência embrionária"
                 disabled={(date) => date > new Date()}
               />
             </div>
@@ -292,9 +320,9 @@ const GestationalCalculator = () => {
                   </div>
                   <div className="flex items-baseline gap-2">
                     <span className="num text-4xl font-semibold text-primary">{results.weeks}</span>
-                    <span className="text-sm text-muted-foreground">sem</span>
+                    <span className="text-sm text-muted-foreground">{results.weeks === 1 ? "semana" : "semanas"}</span>
                     <span className="num text-2xl font-semibold text-primary ml-2">{results.days}</span>
-                    <span className="text-sm text-muted-foreground">dias</span>
+                    <span className="text-sm text-muted-foreground">{results.days === 1 ? "dia" : "dias"}</span>
                   </div>
                   <p className="text-sm text-muted-foreground mt-1">{trimCfg?.description} · {trimCfg?.range}</p>
                 </div>
@@ -307,7 +335,7 @@ const GestationalCalculator = () => {
               {/* Progress + DPP inline */}
               <div className="mt-6 flex items-center justify-between text-xs text-muted-foreground">
                 <span>DPP: <span className="num text-foreground font-medium">{results.dueDate}</span></span>
-                <span><span className="num">{40 - results.weeks}</span> semanas restantes</span>
+                <span>{formatTimeToDueDate(results.dueDateRaw)}</span>
               </div>
             </div>
 
@@ -369,6 +397,10 @@ const GestationalCalculator = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <div className="border-t border-border pt-10">
+        <PublicArticle page={PAGE} />
+      </div>
       </div>
     </div>
   );

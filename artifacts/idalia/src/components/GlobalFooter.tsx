@@ -1,18 +1,17 @@
 import { Link } from "react-router-dom";
 import { Stethoscope } from "lucide-react";
+import { RESPONSIBLE } from "@/content/site";
 
-const RESPONSIBLE_NAME = "Tiago José de Oliveira Gomes";
-const RESPONSIBLE_CRM = "CRM SP 164375";
 
 const CALCULATOR_LINKS = [
   { to: "/gestational", label: "Idade Gestacional" },
-  { to: "/fertility", label: "Ciclo Menstrual" },
+  { to: "/fertility", label: "Período Fértil" },
   { to: "/biometry", label: "Biometria Fetal" },
   { to: "/efw", label: "Peso Fetal (PFE)" },
   { to: "/doppler", label: "Doppler Obstétrico" },
   { to: "/growth-curve", label: "Curva de Crescimento" },
   { to: "/bpd", label: "DBP" },
-  { to: "/crl", label: "CRL" },
+  { to: "/crl", label: "CCN" },
 ];
 
 const GlobalFooter = () => {
@@ -33,9 +32,9 @@ const GlobalFooter = () => {
         <div className="flex items-center justify-center gap-2 text-center">
           <Stethoscope className="w-3.5 h-3.5 text-primary flex-shrink-0" />
           <p className="text-xs text-muted-foreground">
-            <span className="font-medium text-foreground">{RESPONSIBLE_NAME}</span>
+            <span className="font-medium text-foreground">{RESPONSIBLE.name}</span>
             <span className="mx-1.5">·</span>
-            <span>{RESPONSIBLE_CRM}</span>
+            <span>{RESPONSIBLE.credential}</span>
           </p>
         </div>
       </div>

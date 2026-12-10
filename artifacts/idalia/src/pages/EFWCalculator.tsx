@@ -3,7 +3,8 @@ import { useTokenGate } from "@/hooks/useTokenGate";
 import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +19,7 @@ import { apiFetch, ApiError } from "@/lib/api";
 import { toast } from "@/hooks/use-toast";
 
 const EFWCalculator = () => {
-  const { blocked, needsLogin, subscription, refetch } = useTokenGate("efw");
+  const { blocked, needsLogin, tierInsufficient, subscription, refetch } = useTokenGate("efw");
   const { saveExam, canSave } = useExamSave();
   const [hc, setHc] = useState("");
   const [selectedPatientId, setSelectedPatientId] = useState<string | undefined>();
@@ -109,15 +110,11 @@ const EFWCalculator = () => {
 
   return (
     <div className="min-h-screen pb-20">
-      <PageMeta
-        title="Calculadora de Peso Fetal Estimado"
-        description="Estime o peso fetal (PFE) pelas fórmulas de Hadlock. Avalie o percentil e identifique restrição de crescimento intrauterino (RCIU) — IDALIA Calc."
-        path="/efw"
-      />
+      <PublicPageMeta page={getPage("/efw")} />
       <div className="container max-w-2xl mx-auto px-4 pt-8 md:pt-12 space-y-6">
         <CalculatorHeader icon={Scale} title="Peso Fetal Estimado" subtitle="Estimativa do peso fetal e classificação por percentil" />
 
-        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
+        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tierInsufficient={tierInsufficient} tokensRemaining={subscription?.tokens_remaining} />
         <PatientSelector value={selectedPatientId} onChange={setSelectedPatientId} />
 
         <div className="glass-card-static p-5 md:p-6 space-y-5 mesh-navy">

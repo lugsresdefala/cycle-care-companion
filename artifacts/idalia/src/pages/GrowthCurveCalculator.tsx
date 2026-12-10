@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { useTokenGate } from "@/hooks/useTokenGate";
 import { useExamSave } from "@/hooks/useExamSave";
 import { PatientSelector } from "@/components/PatientSelector";
@@ -40,7 +41,7 @@ const PERCENTILE_COLORS = {
 };
 
 const GrowthCurveCalculator = () => {
-  const { blocked, needsLogin, subscription, refetch } = useTokenGate("growth_curve");
+  const { blocked, needsLogin, tierInsufficient, subscription, refetch } = useTokenGate("growth_curve");
   const { saveExam, canSave } = useExamSave();
   const [selectedParam, setSelectedParam] = useState<GrowthParameter>("efw");
   const [selectedPatientId, setSelectedPatientId] = useState<string | undefined>();
@@ -166,15 +167,11 @@ const GrowthCurveCalculator = () => {
 
   return (
     <div className="min-h-screen pb-20">
-      <PageMeta
-        title="Curvas de Crescimento Fetal"
-        description="Acompanhe o crescimento fetal ao longo da gestação com curvas baseadas nas referências INTERGROWTH-21st e Hadlock. Avalie percentis e tendências — IDALIA Calc."
-        path="/growth-curve"
-      />
+      <PublicPageMeta page={getPage("/growth-curve")} />
       <div className="container max-w-2xl mx-auto px-4 pt-8 md:pt-12 space-y-6">
         <CalculatorHeader icon={TrendingUp} title="Curva de Crescimento Fetal" subtitle="Trajetória de crescimento fetal por percentis INTERGROWTH-21st" />
 
-        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
+        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tierInsufficient={tierInsufficient} tokensRemaining={subscription?.tokens_remaining} />
         <PatientSelector value={selectedPatientId} onChange={setSelectedPatientId} />
 
         <div className="glass-card-static p-5 md:p-6 space-y-5 mesh-navy">
@@ -337,7 +334,7 @@ const GrowthCurveCalculator = () => {
         references={[
           { authors: "Papageorghiou AT, Ohuma EO, Altman DG, et al.", title: "International standards for fetal growth based on serial ultrasound measurements: the Fetal Growth Longitudinal Study of the INTERGROWTH-21st Project", journal: "Lancet", year: 2014, doi: "10.1016/S0140-6736(14)61490-2", pubmedId: "25209488" },
           { authors: "Stirnemann J, Villar J, Salomon LJ, et al.", title: "International estimated fetal weight standards of the INTERGROWTH-21st Project", journal: "Ultrasound Obstet Gynecol", year: 2017, doi: "10.1002/uog.17347", pubmedId: "27804212" },
-          { authors: "Villar J, Giuliani F, Fenton TR, et al.", title: "INTERGROWTH-21st very preterm size at birth reference charts", journal: "Lancet", year: 2016, doi: "10.1016/S0140-6736(16)00384-6", pubmedId: "26794078" },
+          { authors: "Villar J, Giuliani F, Fenton TR, et al.", title: "INTERGROWTH-21st very preterm size at birth reference charts", journal: "Lancet", year: 2016, doi: "10.1016/S0140-6736(16)00384-6", pubmedId: "26898853" },
         ]}
         units={[
           { param: "PFE", unit: "g", description: "Peso fetal estimado em gramas" },

@@ -1,7 +1,8 @@
 {
-  "name": "Idalia Calc",
-  "short_name": "Idalia Calc",
-  "description": "Calculadoras baseadas em evidências para período fértil e gestação.",
+  "name": "IDALIA Calc",
+  "short_name": "IDALIA Calc",
+  "description": "Calculadoras obstétricas com fórmula e referência declaradas.",
+  "lang": "pt-BR",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f8fc",

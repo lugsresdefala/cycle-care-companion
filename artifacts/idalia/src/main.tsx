@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import { ClerkProvider } from "@clerk/clerk-react";
 import { publishableKeyFromHost } from "@clerk/shared/keys";
 import App from "./App.tsx";
+import { clerkPtBR } from "./lib/clerk-pt-br";
 import "./index.css";
 
 // Resolve the publishable key from the current host so the same build serves
@@ -25,10 +26,14 @@ if (!PUBLISHABLE_KEY) {
   );
 }
 
+// As tags geradas no build (scripts/prerender-meta.mjs) servem a quem lê o HTML sem
+// executar JavaScript. A partir daqui, quem as define é o PageMeta de cada página.
+document.head.querySelectorAll("[data-prerendered]").forEach((tag) => tag.remove());
+
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     {/* @ts-ignore */}
-    <ClerkProvider publishableKey={PUBLISHABLE_KEY} proxyUrl={CLERK_PROXY_URL}>
+    <ClerkProvider publishableKey={PUBLISHABLE_KEY} proxyUrl={CLERK_PROXY_URL} localization={clerkPtBR}>
       <App />
     </ClerkProvider>
   </React.StrictMode>,

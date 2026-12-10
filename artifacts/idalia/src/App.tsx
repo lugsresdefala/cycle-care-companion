@@ -8,6 +8,8 @@ import type { ReactNode } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import { AuthProvider } from "@/hooks/useAuth";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { CalculatorGate } from "@/components/CalculatorGate";
+import { CalculatorShell } from "@/components/CalculatorShell";
 import { AdminRoute } from "@/components/AdminRoute";
 import GlobalFooter from "@/components/GlobalFooter";
 import GlobalHeader from "@/components/GlobalHeader";
@@ -88,15 +90,15 @@ const App = () => (
               <Route path="/patients" element={<ProtectedRoute><Patients /></ProtectedRoute>} />
               <Route path="/patient/:id/exams" element={<ProtectedRoute><PatientExams /></ProtectedRoute>} />
               <Route path="/gestational" element={<GestationalCalculator />} />
-              <Route path="/fertility" element={<FertilityCalculator />} />
-              <Route path="/biometry" element={<ProtectedRoute><BiometryCalculator /></ProtectedRoute>} />
-              <Route path="/bpd" element={<ProtectedRoute><BPDCalculator /></ProtectedRoute>} />
-              <Route path="/crl" element={<ProtectedRoute><CRLCalculator /></ProtectedRoute>} />
-              <Route path="/efw" element={<ProtectedRoute><EFWCalculator /></ProtectedRoute>} />
-              <Route path="/doppler" element={<ProtectedRoute><DopplerCalculator /></ProtectedRoute>} />
-              <Route path="/growth-curve" element={<ProtectedRoute><GrowthCurveCalculator /></ProtectedRoute>} />
-              <Route path="/trisomy-risk" element={<ProtectedRoute><TrisomyRiskCalculator /></ProtectedRoute>} />
-              <Route path="/preeclampsia-risk" element={<ProtectedRoute><PreeclampsiaRiskCalculator /></ProtectedRoute>} />
+              <Route path="/fertility" element={<CalculatorShell><FertilityCalculator /></CalculatorShell>} />
+              <Route path="/biometry" element={<CalculatorGate path="/biometry"><CalculatorShell><BiometryCalculator /></CalculatorShell></CalculatorGate>} />
+              <Route path="/bpd" element={<CalculatorGate path="/bpd"><CalculatorShell><BPDCalculator /></CalculatorShell></CalculatorGate>} />
+              <Route path="/crl" element={<CalculatorGate path="/crl"><CalculatorShell><CRLCalculator /></CalculatorShell></CalculatorGate>} />
+              <Route path="/efw" element={<CalculatorGate path="/efw"><EFWCalculator /></CalculatorGate>} />
+              <Route path="/doppler" element={<CalculatorGate path="/doppler"><DopplerCalculator /></CalculatorGate>} />
+              <Route path="/growth-curve" element={<CalculatorGate path="/growth-curve"><GrowthCurveCalculator /></CalculatorGate>} />
+              <Route path="/trisomy-risk" element={<ProtectedRoute><CalculatorShell><TrisomyRiskCalculator /></CalculatorShell></ProtectedRoute>} />
+              <Route path="/preeclampsia-risk" element={<ProtectedRoute><CalculatorShell><PreeclampsiaRiskCalculator /></CalculatorShell></ProtectedRoute>} />
               <Route path="/admin" element={<AdminRoute><Admin /></AdminRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>

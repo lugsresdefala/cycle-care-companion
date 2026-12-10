@@ -1,33 +1,15 @@
-import { PageMeta } from "@/components/PageMeta";
+import { PublicArticle } from "@/components/PublicArticle";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { ReferenceList } from "@/components/ReferenceList";
+import { getPage } from "@/content/pages";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Heart, Baby, ArrowRight, Shield, Scale, Activity, BookOpen, Microscope, Waves, TrendingUp, ShieldAlert, HeartPulse } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import logoMd from "@/assets/logo-md.webp";
-import JsonLd from "@/components/JsonLd";
 
-const HOME_SCHEMA = {
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "@id": "https://idcalc.com/#webapplication",
-  "name": "IDALIA Calc",
-  "url": "https://idcalc.com/",
-  "applicationCategory": "MedicalApplication",
-  "operatingSystem": "Web",
-  "description": "Calculadoras clínicas de biometria e datação gestacional, fundamentadas em diretrizes internacionais. Inclui cálculo de período fértil, idade gestacional, biometria fetal, peso fetal estimado, Doppler obstétrico, curva de crescimento fetal, risco de trissomias e risco de pré-eclâmpsia.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "BRL"
-  },
-  "audience": {
-    "@type": "MedicalAudience",
-    "audienceType": "Clinician"
-  },
-  "inLanguage": "pt-BR",
-  "isPartOf": { "@id": "https://idcalc.com/#website" }
-};
+const PAGE = getPage("/");
 
 const CARDS: {
   route: string;
@@ -65,13 +47,13 @@ const CARDS: {
   {
     route: "/biometry",
     title: "Biometria Fetal",
-    description: "IG por CCN, DBP individual ou biometria composta (DBP, CC, CA, CF).",
+    description: "IG por CCN, DBP isolado ou biometria composta (DBP, CC, CA, CF).",
     icon: <Activity className="w-5 h-5" />,
     cardClass: "glass-card-blue",
     iconBg: "bg-primary/12",
     iconColor: "text-primary",
     accentColor: "text-primary",
-    tag: "CRL · DBP · Composta",
+    tag: "CCN · DBP · Composta",
   },
   {
     route: "/efw",
@@ -120,7 +102,7 @@ const CARDS: {
   {
     route: "/preeclampsia-risk",
     title: "Risco de Pré-Eclâmpsia",
-    description: "Modelo FMF com fatores maternos, PAM, Doppler uterino, PAPP-A e PlGF.",
+    description: "Aproximação simplificada do modelo FMF: fatores maternos, PAM, Doppler uterino, PAPP-A e PlGF.",
     icon: <HeartPulse className="w-5 h-5" />,
     cardClass: "glass-card-blue",
     iconBg: "bg-primary/12",
@@ -158,28 +140,13 @@ const item = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] } },
 };
 
-const REFERENCES = [
-  { text: "Robinson HP, Fleming JEE — Br J Obstet Gynaecol, 1975", id: "1191154", tag: "CRL" },
-  { text: "Hadlock FP et al. — Radiology, 1984", id: "6739822", tag: "Biometria" },
-  { text: "Hadlock FP et al. — Am J Obstet Gynecol, 1985", id: "3881966", tag: "PFE" },
-  { text: "Shepard MJ et al. — Am J Obstet Gynecol, 1982", id: "7058805", tag: "PFE" },
-  { text: "INTERGROWTH-21st — Lancet, 2014", id: "25209488", tag: "Crescimento" },
-  { text: "Kagan KO et al. — Ultrasound Obstet Gynecol, 2008", id: "18634131", tag: "Trissomias" },
-  { text: "Rolnik DL et al. (ASPRE) — N Engl J Med, 2017", id: "28657417", tag: "Pré-Eclâmpsia" },
-];
-
 const Index = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background relative overflow-x-hidden">
-      <PageMeta
-        title="Calculadoras Obstétricas e de Saúde Reprodutiva"
-        description="Calculadoras baseadas em evidências para período fértil, biometria fetal, idade gestacional e risco obstétrico. Precisão clínica para obstetras e ginecologistas."
-        path="/"
-      />
-      <JsonLd data={HOME_SCHEMA as Record<string, unknown>} />
+      <PublicPageMeta page={PAGE} />
       {/* Ambient background */}
       <div
         className="hero-gradient-orb w-[700px] h-[700px] -top-[250px] -left-[250px] fixed"
@@ -212,26 +179,33 @@ const Index = () => {
               />
             </div>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance">
-              <span className="gradient-text-brand">Saúde Reprodutiva</span>
+              <span className="gradient-text-brand">Calculadora obstétrica online</span>{" "}
               <br />
               <span className="text-foreground font-bold text-2xl sm:text-3xl md:text-4xl">
-                & Medicina Fetal
+                para pré-natal e medicina fetal
               </span>
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base max-w-lg mx-auto leading-relaxed text-balance">
-              Calculadoras clínicas de biometria e datação gestacional,
-              fundamentadas em diretrizes internacionais.
+              {PAGE.lead}
             </p>
 
             {!user && (
-              <div className="flex items-center justify-center pt-2">
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
                 <Button
                   size="lg"
-                  onClick={() => navigate("/sign-up")}
+                  onClick={() => navigate("/gestational")}
                   className="gap-2 w-full sm:w-auto"
                 >
-                  Criar conta
+                  Calcular idade gestacional
                   <ArrowRight className="w-4 h-4" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  onClick={() => navigate("/sign-up")}
+                  className="w-full sm:w-auto"
+                >
+                  Criar conta
                 </Button>
               </div>
             )}
@@ -301,6 +275,11 @@ const Index = () => {
             })}
           </motion.div>
 
+          {/* ── Conteúdo de referência ── */}
+          <motion.div variants={item} className="mx-auto w-full max-w-2xl">
+            <PublicArticle page={PAGE} showReferences={false} />
+          </motion.div>
+
           {/* ── Footer: Trust + References + Disclaimer (single card) ── */}
           <motion.div variants={item} className="glass-card-static p-5 space-y-5">
             <div className="flex items-center justify-center flex-wrap gap-3 sm:gap-5">
@@ -323,25 +302,9 @@ const Index = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-primary" />
-                <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">Referências</h4>
+                <h2 className="text-xs font-semibold text-foreground uppercase tracking-wider">Referências</h2>
               </div>
-              {REFERENCES.map((ref) => (
-                <a
-                  key={ref.id}
-                  href={`https://pubmed.ncbi.nlm.nih.gov/${ref.id}/`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg hover:bg-primary/5 transition-colors group"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary/40 group-hover:bg-primary shrink-0 transition-colors" />
-                    <span className="text-xs text-muted-foreground group-hover:text-foreground transition-colors truncate">
-                      {ref.text}
-                    </span>
-                  </div>
-                  <span className="badge-primary text-[10px] shrink-0">{ref.tag}</span>
-                </a>
-              ))}
+              <ReferenceList ids={PAGE.references ?? []} />
             </div>
 
             <div className="divider-fade" />
@@ -349,7 +312,7 @@ const Index = () => {
             <div className="flex items-start gap-2.5">
               <Shield className="w-4 h-4 text-destructive mt-0.5 shrink-0" />
               <p className="text-xs text-muted-foreground leading-relaxed">
-                <strong className="text-foreground">Aviso Legal</strong> — O IDALIA-CALC é uma ferramenta de apoio à decisão clínica destinada a profissionais habilitados. Os resultados são estimativas matemáticas e <strong className="text-foreground">não substituem</strong> avaliação, diagnóstico ou conduta médica. O tratamento de dados varia conforme o recurso utilizado; consulte a Política de Privacidade.
+                <strong className="text-foreground">Aviso Legal</strong> — O IDALIA Calc é uma ferramenta de apoio à decisão clínica destinada a profissionais habilitados. Os resultados são estimativas matemáticas e <strong className="text-foreground">não substituem</strong> avaliação, diagnóstico ou conduta médica. O tratamento de dados varia conforme o recurso utilizado; consulte a Política de Privacidade.
               </p>
             </div>
           </motion.div>

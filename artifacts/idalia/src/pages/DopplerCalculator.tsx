@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useTokenGate } from "@/hooks/useTokenGate";
 import { TokenGateAlert } from "@/components/TokenGateAlert";
-import { PageMeta } from "@/components/PageMeta";
+import { PublicPageMeta } from "@/components/PublicPageMeta";
+import { getPage } from "@/content/pages";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -486,16 +487,16 @@ function DVTab({ disabled, onSuccess }: TabProps) {
 }
 
 export default function DopplerCalculator() {
-  const { blocked, needsLogin, subscription, refetch } = useTokenGate("doppler");
+  const { blocked, needsLogin, tierInsufficient, subscription, refetch } = useTokenGate("doppler");
   const disabled = blocked || needsLogin;
 
   return (
     <div className="min-h-screen pb-20">
-      <PageMeta title="Calculadora de Doppler Fetal | Idália" description="Avaliação de Doppler da Artéria Umbilical, Cerebral Média, Uterinas, Ducto Venoso e RCP com percentis." path="/doppler" />
+      <PublicPageMeta page={getPage("/doppler")} />
       <div className="container max-w-2xl mx-auto px-4 pt-8 md:pt-12">
         <CalculatorHeader icon={Activity} title="Doppler Fetal" subtitle="Avaliação hemodinâmica fetal e placentária" />
 
-        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tokensRemaining={subscription?.tokens_remaining} />
+        <TokenGateAlert needsLogin={needsLogin} blocked={blocked} tierInsufficient={tierInsufficient} tokensRemaining={subscription?.tokens_remaining} />
 
         <Tabs defaultValue="ua" className="space-y-6">
           <div className="overflow-x-auto pb-1 -mx-4 px-4 scrollbar-none">
@@ -517,10 +518,10 @@ export default function DopplerCalculator() {
       </div>
       <ScientificFooter
         references={[
-          { authors: "Acharya G, Wilsgaard T, Berntsen GK, Maltau JM, Kiserud T", title: "Reference ranges for serial measurements of umbilical artery Doppler indices in the second half of pregnancy", journal: "Am J Obstet Gynecol", year: 2005, doi: "10.1016/j.ajog.2004.10.598", pubmedId: "15846216" },
-          { authors: "Ciobanu A, Wright A, Syngelaki A, Wright D, Akolekar R, Nicolaides KH", title: "Fetal Medicine Foundation reference ranges for umbilical artery and middle cerebral artery pulsatility index and cerebroplacental ratio", journal: "Ultrasound Obstet Gynecol", year: 2019, doi: "10.1002/uog.20157", pubmedId: "30207011" },
-          { authors: "Gómez O, Figueras F, Fernández S, et al.", title: "Reference ranges for uterine artery mean pulsatility index at 11–41 weeks of gestation", journal: "Ultrasound Obstet Gynecol", year: 2008, doi: "10.1002/uog.5315", pubmedId: "18816490" },
-          { authors: "Kessler J, Rasmussen S, Hanson M, Kiserud T", title: "Longitudinal reference ranges for ductus venosus flow velocities and waveform indices", journal: "Ultrasound Obstet Gynecol", year: 2006, doi: "10.1002/uog.3819", pubmedId: "17029301" },
+          { authors: "Acharya G, Wilsgaard T, Berntsen GK, Maltau JM, Kiserud T", title: "Reference ranges for serial measurements of umbilical artery Doppler indices in the second half of pregnancy", journal: "Am J Obstet Gynecol", year: 2005, doi: "10.1016/j.ajog.2004.09.019", pubmedId: "15746695" },
+          { authors: "Ciobanu A, Wright A, Syngelaki A, Wright D, Akolekar R, Nicolaides KH", title: "Fetal Medicine Foundation reference ranges for umbilical artery and middle cerebral artery pulsatility index and cerebroplacental ratio", journal: "Ultrasound Obstet Gynecol", year: 2019, doi: "10.1002/uog.20157", pubmedId: "30353583" },
+          { authors: "Gómez O, Figueras F, Fernández S, et al.", title: "Reference ranges for uterine artery mean pulsatility index at 11–41 weeks of gestation", journal: "Ultrasound Obstet Gynecol", year: 2008, doi: "10.1002/uog.5315", pubmedId: "18457355" },
+          { authors: "Kessler J, Rasmussen S, Hanson M, Kiserud T", title: "Longitudinal reference ranges for ductus venosus flow velocities and waveform indices", journal: "Ultrasound Obstet Gynecol", year: 2006, doi: "10.1002/uog.3857", pubmedId: "17094179" },
         ]}
         units={[
           { param: "IP / IR", unit: "adimensional", description: "Índice de pulsatilidade e índice de resistência (Doppler)" },

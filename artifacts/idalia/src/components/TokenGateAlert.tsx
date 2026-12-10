@@ -7,9 +7,11 @@ interface Props {
   needsLogin: boolean;
   blocked: boolean;
   tokensRemaining?: number;
+  /** A assinatura existe, mas não inclui esta calculadora. */
+  tierInsufficient?: boolean;
 }
 
-export function TokenGateAlert({ needsLogin, blocked, tokensRemaining }: Props) {
+export function TokenGateAlert({ needsLogin, blocked, tokensRemaining, tierInsufficient }: Props) {
   const navigate = useNavigate();
 
   if (needsLogin) {
@@ -20,6 +22,19 @@ export function TokenGateAlert({ needsLogin, blocked, tokensRemaining }: Props) 
         <AlertDescription className="text-muted-foreground">
           Faça login para usar as calculadoras.
           <Button size="sm" className="ml-3" onClick={() => navigate("/auth")}>Entrar</Button>
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
+  if (tierInsufficient) {
+    return (
+      <Alert className="border-primary/30 bg-primary/5">
+        <Lock className="h-4 w-4 text-primary" />
+        <AlertTitle className="text-foreground">Calculadora dos planos clínicos</AlertTitle>
+        <AlertDescription className="text-muted-foreground">
+          Esta calculadora faz parte dos planos Clínico e Clínico Premium.
+          <Button size="sm" variant="outline" className="ml-3" onClick={() => navigate("/pricing")}>Ver planos</Button>
         </AlertDescription>
       </Alert>
     );
